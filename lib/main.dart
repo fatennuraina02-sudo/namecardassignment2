@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -46,38 +47,56 @@ class _CardPageState extends State<CardPage> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
-      body: Center(
-        child: GestureDetector(
-          onTap: () {
-            setState(() {
-              isFront = !isFront;
-              isFront ? _controller.reverse() :_controller.forward();
-            });
-          },
-child: AnimatedBuilder(
-    animation: animation,
-    builder: (context, child) {
-            final angle = animation.value * pi;
-            final isBack = angle > pi / 2;
+      body: Container(
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('images/backgroud.jpeg'),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(
+              sigmaX: 3,
+              sigmaY: 3,
+            ),
+            child: Container(
+              color: Colors.black.withOpacity(0.2),
+              child: Center(
 
-            return Transform(
-              alignment: Alignment.center,
-              transform: Matrix4.identity()
-                ..setEntry(3, 2, 0.001)
-                ..rotateY(angle),
-              child: isBack
-              ? Transform(
-                  alignment: Alignment.center,
-                  transform: Matrix4.rotationY(pi),
-              child: backCard(),
-              )
-                  : frontCard(),
-            );
-        },
+          child: GestureDetector(
+            onTap: () {
+              setState(() {
+                isFront = !isFront;
+                isFront ? _controller.reverse() :_controller.forward();
+              });
+            },
+
+        child: AnimatedBuilder(
+            animation: animation,
+            builder: (context, child) {
+              final angle = animation.value * pi;
+              final isBack = angle > pi / 2;
+
+              return Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.identity()
+                  ..setEntry(3, 2, 0.001)
+                  ..rotateY(angle),
+                child: isBack
+                ? Transform(
+                    alignment: Alignment.center,
+                    transform: Matrix4.rotationY(pi),
+                child: backCard(),
+                )
+                    : frontCard(),
+              );
+          },
+            ),
           ),
         ),
       ),
+          ),
+        ),
     );
   }
 
